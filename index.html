@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Balloon Pop VR</title>
+<script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+<script>
+// Makes a balloon jump to a new spot when you shoot it
+AFRAME.registerComponent('balloon', {
+  init: function () {
+    this.move();
+    this.el.addEventListener('click', () => {
+      score++;
+      document.querySelector('#score').setAttribute('value', 'Score: ' + score);
+      this.move();
+    });
+  },
+  move: function () {
+    const x = Math.random() * 8 - 4;      // left / right
+    const y = Math.random() * 2.5 + 0.8;  // height
+    const z = -(Math.random() * 3 + 4);   // distance in front
+    this.el.setAttribute('position', {x, y, z});
+  }
+});
+let score = 0;
+</script>
+</head>
+<body>
+<a-scene cursor="rayOrigin: mouse" raycaster="objects: .target">
+  <a-sky color="#8fd3ff"></a-sky>
+  <a-plane rotation="-90 0 0" width="30" height="30" color="#4caf50"></a-plane>
+
+  <a-text id="score" value="Score: 0" position="0 3.8 -6" align="center" width="10" color="#14213d"></a-text>
+
+  <a-sphere class="target" balloon radius="0.35" color="#e63946"></a-sphere>
+  <a-sphere class="target" balloon radius="0.35" color="#ffbe0b"></a-sphere>
+  <a-sphere class="target" balloon radius="0.35" color="#8338ec"></a-sphere>
+
+  <a-camera position="0 1.6 0"></a-camera>
+
+  <!-- Your Quest controllers: point the laser and pull the trigger -->
+  <a-entity laser-controls="hand: left" raycaster="objects: .target"></a-entity>
+  <a-entity laser-controls="hand: right" raycaster="objects: .target"></a-entity>
+</a-scene>
+</body>
+</html>
